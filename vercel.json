@@ -1,0 +1,12 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/", "destination": "/templates/index.html" },
+    { "source": "/upload", "destination": "/templates/upload.html" },
+    { "source": "/preview", "destination": "/templates/preview.html" },
+    { "source": "/login", "destination": "/templates/login.html" },
+    { "source": "/signup", "destination": "/templates/signup.html" },
+    { "source": "/partials/:path*", "destination": "/templates/partials/:path*" }
+  ]
+}

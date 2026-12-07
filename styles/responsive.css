@@ -1,0 +1,79 @@
+.app.narrow,
+.app.no-nav {
+  max-width: 480px;
+}
+
+@media (min-width: 768px) {
+  .app {
+    max-width: 720px;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .app.narrow,
+  .app.no-nav {
+    max-width: 520px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .hero {
+    height: 240px;
+    padding: 26px;
+  }
+
+  .hero-count {
+    font-size: 3.6rem;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+@media (min-width: 1100px) {
+  .app {
+    max-width: 1040px;
+  }
+
+  .app.narrow,
+  .app.no-nav {
+    max-width: 520px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .segmented {
+    max-width: 420px;
+  }
+
+  .icon-btn:hover,
+  .nav-item:hover {
+    background: var(--white);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 360px) {
+  .app {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hero-count {
+    font-size: 2.5rem;
+  }
+
+  .hero-dots {
+    gap: 9px;
+  }
+}

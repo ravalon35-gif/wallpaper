@@ -1,0 +1,133 @@
+.auth-hero {
+  margin: 8px 4px 24px;
+}
+
+.auth-hero h2 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.auth-hero p {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 18px;
+  border-radius: var(--r-lg);
+}
+
+.field span {
+  display: block;
+  margin: 0 0 8px 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: var(--r-full);
+  border: 1px solid transparent;
+  background: var(--white);
+  outline: none;
+  transition: border-color var(--t), box-shadow var(--t);
+}
+
+.field input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 4px rgba(242, 138, 46, 0.15);
+}
+
+.field input.invalid {
+  border-color: #d9453b;
+  box-shadow: 0 0 0 4px rgba(217, 69, 59, 0.12);
+}
+
+.pw-wrap {
+  position: relative;
+}
+
+.pw-wrap input {
+  padding-right: 52px;
+}
+
+.pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 38px;
+  height: 38px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--muted);
+  transition: color var(--t), background var(--t);
+}
+
+.pw-toggle:hover {
+  color: var(--dark);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.pw-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.forgot {
+  align-self: flex-end;
+  margin-top: -6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--teal);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.btn-google svg {
+  width: 20px;
+  height: 20px;
+}
+
+.auth-switch {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.auth-switch a {
+  margin-left: 4px;
+  font-weight: 600;
+  color: var(--dark);
+}

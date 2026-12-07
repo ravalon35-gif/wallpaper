@@ -1,0 +1,204 @@
+/* No bottom nav on this page, so less bottom padding */
+.app.no-nav {
+  padding-bottom: calc(32px + env(safe-area-inset-bottom));
+}
+
+/* ---------- Phone stage ---------- */
+.stage {
+  position: relative;
+  width: min(100%, 270px);
+  aspect-ratio: 9 / 19;
+  margin: 0 auto 20px;
+  border-radius: 40px;
+  border: 7px solid #1b1b1b;
+  background: #1b1b1b;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* Notch */
+.stage::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 70px;
+  height: 20px;
+  transform: translateX(-50%);
+  border-radius: var(--r-full);
+  background: #000;
+  z-index: 5;
+}
+
+.media-wrap,
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+.media-wrap img,
+.media-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: fadeIn 0.6s var(--ease);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+/* ---------- Overlays ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  color: var(--white);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.04);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+}
+
+.stage[data-view='lock'] #lockOverlay,
+.stage[data-view='home'] #homeOverlay {
+  opacity: 1;
+  transform: none;
+}
+
+/* Lock */
+.lock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 52px;
+}
+
+.lock-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lock-date {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.lock-time {
+  font-size: 3.4rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.lock-bar {
+  position: absolute;
+  bottom: 10px;
+  width: 90px;
+  height: 4px;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Home */
+.home {
+  padding: 46px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px 10px;
+}
+
+.home-grid i,
+.home-dock i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.home-dock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ---------- Info card ---------- */
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px 16px 16px 20px;
+  border-radius: var(--r-lg);
+}
+
+.info-text {
+  min-width: 0;
+}
+
+.info-text h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.info-text span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.info-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.info-actions .btn {
+  height: 48px;
+  padding: 0 20px;
+}
+
+.icon-btn.danger {
+  background: var(--white);
+  color: #d9453b;
+}
+
+.hint {
+  margin: 16px 8px 0;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.hint b {
+  color: var(--text);
+  font-weight: 500;
+}
